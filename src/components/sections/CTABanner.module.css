@@ -1,0 +1,143 @@
+.ctaSection {
+  min-height: 400px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.animatedBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(108, 99, 255, 0.2) 0%, transparent 60%),
+              radial-gradient(circle at 80% 20%, rgba(0, 245, 255, 0.15) 0%, transparent 40%),
+              var(--bg-primary);
+  background-size: 200% 200%;
+  animation: meshGradient 8s ease infinite alternate;
+  z-index: 0;
+}
+
+@keyframes meshGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.particlesContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-secondary);
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100px); opacity: 0; }
+}
+
+/* Distribute particles randomly using nth-child */
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 20%; animation-delay: 1.5s; width: 6px; height: 6px; }
+.particle:nth-child(3) { left: 30%; animation-delay: 0.5s; }
+.particle:nth-child(4) { left: 40%; animation-delay: 2s; }
+.particle:nth-child(5) { left: 50%; animation-delay: 1s; width: 3px; height: 3px; }
+.particle:nth-child(6) { left: 60%; animation-delay: 2.5s; }
+.particle:nth-child(7) { left: 70%; animation-delay: 0.8s; }
+.particle:nth-child(8) { left: 80%; animation-delay: 3s; width: 5px; height: 5px; }
+.particle:nth-child(9) { left: 90%; animation-delay: 1.2s; }
+.particle:nth-child(10) { left: 15%; animation-delay: 2.2s; }
+.particle:nth-child(11) { left: 25%; animation-delay: 0.3s; }
+.particle:nth-child(12) { left: 35%; animation-delay: 1.8s; }
+.particle:nth-child(13) { left: 45%; animation-delay: 0.7s; }
+.particle:nth-child(14) { left: 55%; animation-delay: 2.7s; }
+.particle:nth-child(15) { left: 65%; animation-delay: 1.3s; }
+.particle:nth-child(16) { left: 75%; animation-delay: 3.5s; }
+.particle:nth-child(17) { left: 85%; animation-delay: 0.9s; }
+.particle:nth-child(18) { left: 95%; animation-delay: 2.1s; }
+.particle:nth-child(19) { left: 5%; animation-delay: 1.6s; }
+.particle:nth-child(20) { left: 50%; animation-delay: 3.2s; }
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+}
+
+.heading {
+  font-family: var(--font-syne), sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.subtext {
+  font-size: 18px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 40px;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btnPrimary, .btnSecondary {
+  height: 56px;
+  padding: 0 40px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  border: none;
+}
+
+.btnPrimary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(108, 99, 255, 0.5);
+}
+
+.btnSecondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.btnSecondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: #fff;
+}
+
+@media (max-width: 480px) {
+  .buttons {
+    flex-direction: column;
+  }
+}

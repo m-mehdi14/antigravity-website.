@@ -1,0 +1,172 @@
+.timelineSection {
+  padding: 120px 0;
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+.header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 80px;
+}
+
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 24px;
+}
+
+.subtext {
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+.timelineContainer {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.centerLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--border-glow), var(--accent-secondary), var(--border-glow), transparent);
+}
+
+.timelineStep {
+  position: relative;
+  margin-bottom: 80px;
+  width: 100%;
+  display: flex;
+}
+
+.timelineStep:last-child {
+  margin-bottom: 0;
+}
+
+.stepLeft {
+  justify-content: flex-start;
+}
+
+.stepRight {
+  justify-content: flex-end;
+}
+
+.stepContent {
+  width: calc(50% - 60px);
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 32px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.stepContent:hover {
+  border-color: rgba(108, 99, 255, 0.4);
+  box-shadow: var(--primary-glow);
+}
+
+.dot {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--accent-secondary);
+  box-shadow: 0 0 16px var(--accent-secondary);
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.timelineStep:hover .dot {
+  background-color: var(--accent-secondary);
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.stepBackgroundNumber {
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 800;
+  font-size: 140px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.02);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stepLeft .stepBackgroundNumber {
+  left: -10px;
+  right: auto;
+}
+
+.stepForeground {
+  position: relative;
+  z-index: 1;
+}
+
+.stepTitle {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.codeBlock {
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.codeBlock pre {
+  margin: 0;
+  font-size: 14px;
+  color: var(--accent-secondary);
+}
+
+.stepDescription {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .centerLine {
+    left: 20px;
+  }
+  
+  .dot {
+    left: 20px;
+  }
+  
+  .stepContent {
+    width: calc(100% - 60px);
+    margin-left: auto;
+  }
+  
+  .stepLeft, .stepRight {
+    justify-content: flex-end;
+  }
+}

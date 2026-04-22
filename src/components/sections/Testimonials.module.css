@@ -1,0 +1,92 @@
+.testimonialsSection {
+  padding: 80px 0;
+  position: relative;
+  background-image: radial-gradient(circle at 50% -50%, rgba(108, 99, 255, 0.1), transparent 70%);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(to right, var(--accent-primary), transparent) 1;
+  border-radius: 16px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 20px rgba(108, 99, 255, 0.1);
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.star {
+  color: var(--accent-secondary);
+  font-size: 18px;
+}
+
+.quote {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: 32px;
+}
+
+.authorRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.authorName {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.authorRole {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
